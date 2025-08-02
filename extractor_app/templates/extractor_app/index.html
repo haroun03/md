@@ -1,0 +1,20 @@
+<!-- extractor_app/templates/extractor_app/index.html -->
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>MediaFire Link Extractor</title>
+</head>
+<body>
+    <h1>أدخل رابط MediaFire</h1>
+    <form action="/get_link" method="post">
+    {% csrf_token %}  <!--  <-- أضف هذا السطر  -->
+    <input type="text" name="mediafire_url" size="50">
+    <input type="submit" value="استخراج الرابط">
+</form>
+    <hr>
+    <h3>أو اختبر باستخدام GET:</h3>
+    <p>أضف ?mediafire_url=YOUR_LINK إلى نهاية /extract_link</p>
+    <a href="/extract_link?mediafire_url=https://www.mediafire.com/file/your-file-here">مثال</a>
+</body>
+</html>
